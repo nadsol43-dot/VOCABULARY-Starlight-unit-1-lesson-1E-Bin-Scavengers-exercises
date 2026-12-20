@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freegan Reading &amp; Vocabulary Kit</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=itdIVbhfS7Uat7PQDn-yh1zCA3q9NAMWLGWI5Ecuwc9slekNYUEAICXsfXzlfqpOQjBtConTt9VeRzN-kg1LB08sDun7tWUUXEbA7akn7zCbRNxo-LNaNHo3NFRgGZSUjxrNc6WXYDeEnsbhj81CJA" charset="UTF-8"></script><style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#fff9ec;color:#1f1b15;line-height:1.55;font-size:18px;font-weight:600}
+
+/* ===== Header ===== */
+.top{background:linear-gradient(135deg,#f9b23c,#e8890c);color:#fff;padding:22px 18px 18px}
+.top-inner{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.6rem;letter-spacing:.2px}
+.sub{margin:4px 0 0;font-size:1.05rem;opacity:1}
+.score-pill{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.55);padding:9px 18px;border-radius:999px;font-weight:700;font-size:1.15rem;white-space:nowrap}
+.progress{max-width:1000px;margin:12px auto 0;height:8px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#fff;border-radius:99px;transition:width .4s}
+
+/* ===== Tabs ===== */
+.tabs{position:sticky;top:0;z-index:20;background:#fff9ec;border-bottom:1.5px solid #eee1c6;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tab-btn{border:1.5px solid #e6d7b8;background:#fff;color:#3d372e;border-radius:999px;padding:9px 15px;font-size:1.02rem;font-weight:700;cursor:pointer;transition:.15s;font-family:inherit}
+.tab-btn:hover{border-color:#e8890c;color:#c96f00}
+.tab-btn.active{background:#e8890c;border-color:#e8890c;color:#fff;box-shadow:0 2px 8px rgba(232,137,12,.35)}
+main{max-width:1000px;margin:0 auto;padding:20px 14px 60px}
+.tab{display:none}
+.tab.active{display:block}
+
+/* ===== Cards ===== */
+.card{background:#fff;border:1.5px solid #eee1c6;border-radius:16px;padding:20px 20px 22px;margin-bottom:22px;box-shadow:0 4px 14px rgba(120,90,20,.06)}
+.card h2{margin:0 0 6px;font-size:1.3rem}
+.card h3{margin:18px 0 6px;font-size:1.12rem;color:#6b4f10}
+.note{background:#fff8e8;border-left:4px solid #f0a500;padding:10px 14px;border-radius:0 8px 8px 0;font-size:1.05rem;color:#4a4237;margin:8px 0 14px}
+.muted{color:#6b6152}
+
+/* ===== Fill engine ===== */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{border:1.5px solid #e6d7b8;background:#fffdf7;border-radius:12px;padding:10px 14px;font-size:1.05rem;font-weight:600;cursor:pointer;text-align:left;color:#26221c;transition:.12s;font-family:inherit;line-height:1.35}
+.chip:hover{border-color:#e8890c;transform:translateY(-1px)}
+.chip.sel{background:#2f6fed;border-color:#2f6fed;color:#fff;box-shadow:0 3px 10px rgba(47,111,237,.3)}
+.chip.used{opacity:.4;cursor:default;transform:none}
+.chip.sent{width:100%}
+.badge{display:inline-block;background:#e8890c;color:#fff;font-weight:700;width:25px;height:25px;line-height:25px;text-align:center;border-radius:6px;margin-right:9px;font-size:1rem}
+.chip.sel .badge{background:#fff;color:#2f6fed}
+
+.blank{display:inline-block;min-width:98px;border-bottom:3px dashed #a58c52;background:#fff9e8;border-radius:8px 8px 0 0;padding:1px 8px 0;text-align:center;cursor:pointer;transition:.15s;min-height:1.5em;vertical-align:baseline}
+.blank:hover{background:#fff1cf;border-color:#e8890c}
+.blank.filled{border-bottom-style:solid;border-color:#2f6fed;background:#eef4ff;color:#1c4fbf;font-weight:600}
+.blank.ok{border-color:#15834f;background:#e7f7ee;color:#0f6b40;border-bottom-style:solid}
+.blank.bad{border-color:#d64545;background:#fdecec;color:#a12727;border-bottom-style:solid;animation:shake .3s}
+.blank.keyed{border-color:#15834f;background:#e7f7ee;color:#0f6b40;border-bottom-style:solid}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+.banner{display:none;margin-top:12px;padding:11px 15px;border-radius:10px;font-weight:700;font-size:1.08rem}
+.banner.show{display:block}
+.banner.good{background:#e7f7ee;color:#0f6b40;border:1.5px solid #b7e6cd}
+.banner.bad{background:#fdecec;color:#a12727;border:1.5px solid #f5c2c2}
+.banner.info{background:#eef4ff;color:#1c4fbf;border:1.5px solid #c9dcff}
+
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.btn{border:none;border-radius:10px;padding:11px 20px;font-size:1.08rem;font-weight:700;cursor:pointer;background:#e8890c;color:#fff;font-family:inherit;transition:.15s;box-shadow:0 3px 8px rgba(232,137,12,.3)}
+.btn:hover{background:#d37c05;transform:translateY(-1px)}
+.btn.ghost{background:#fff;color:#6b4f10;border:1.5px solid #e6d7b8;box-shadow:none}
+.btn.ghost:hover{background:#fff8e8;border-color:#e8890c}
+.btn.blue{background:#2f6fed;box-shadow:0 3px 8px rgba(47,111,237,.3)}
+.btn.blue:hover{background:#245cd4}
+.tip{font-size:.97rem;color:#6b6152}
+::placeholder{color:#6b6152;opacity:1;font-weight:600}
+
+/* ===== Reading ===== */
+.article{background:#fffdf7;border:1.5px dashed #ead9b5;border-radius:12px;padding:16px 18px;margin-bottom:6px}
+.article p{margin:0 0 14px;text-align:justify;font-size:1.14rem}
+.article p:last-child{margin-bottom:0}
+.gwrap{white-space:nowrap}
+.gnum{display:inline-block;background:#2f6fed;color:#fff;font-size:.85rem;font-weight:700;width:20px;height:20px;line-height:20px;text-align:center;border-radius:5px;vertical-align:super;margin-right:3px}
+.article .blank{min-width:64px}
+
+/* ===== Items (Ex 4-6) ===== */
+ol.items{padding-left:20px;margin:6px 0 4px}
+ol.items li{margin-bottom:13px;font-size:1.12rem;break-inside:avoid}
+ol.items.plain{list-style:none;padding-left:4px}
+.hint{color:#6b6152;font-size:.95em;font-style:italic}
+
+/* ===== Quiz ===== */
+ul#quizList{list-style:none;padding:0;margin:0}
+#quizList li{display:flex;gap:12px;border:1.5px solid #eee1c6;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffdf7}
+#quizList li.ok{border-color:#15834f;background:#f2fbf6}
+#quizList li.bad{border-color:#d64545;background:#fff6f6}
+.qnum{background:#2f6fed;color:#fff;font-weight:700;width:29px;height:29px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 29px;font-size:1rem;margin-top:2px}
+.qbody{flex:1}
+.qt{margin:0 0 8px}
+.tf{display:flex;gap:8px}
+.tf button{border:1.5px solid #e6d7b8;background:#fff;border-radius:8px;padding:7px 16px;cursor:pointer;font-family:inherit;font-weight:700;color:#3d372e;font-size:1rem}
+.tf button:hover{border-color:#e8890c}
+.tf button[data-v="T"].picked{background:#15834f;border-color:#15834f;color:#fff}
+.tf button[data-v="F"].picked{background:#d64545;border-color:#d64545;color:#fff}
+.why{display:none;margin:8px 0 0;font-size:1rem;color:#4a4237;background:#fff8e8;border-radius:8px;padding:8px 12px}
+
+/* ===== Match ===== */
+.match{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mword,.mdef{border:1.5px solid #e6d7b8;background:#fffdf7;border-radius:10px;padding:11px 14px;cursor:pointer;font-size:1.05rem;font-weight:600;transition:.15s;user-select:none;text-align:left;font-family:inherit;color:#26221c}
+.mword{font-weight:700;color:#6b4f10}
+.mword:hover,.mdef:hover{border-color:#e8890c}
+.mword.sel,.mdef.sel{border-color:#2f6fed;background:#eef4ff;box-shadow:0 0 0 3px rgba(47,111,237,.15)}
+.mword.done,.mdef.done{border-color:#15834f;background:#e7f7ee;color:#0f6b40;cursor:default;opacity:.85}
+.mdef.wrong,.mword.wrong{border-color:#d64545;background:#fdecec;animation:shake .3s}
+
+/* ===== Sequence ===== */
+ol.seq{list-style:none;padding:0;margin:0}
+ol.seq li{display:flex;align-items:center;gap:10px;border:1.5px solid #e6d7b8;background:#fffdf7;border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:1.07rem;transition:.15s}
+ol.seq li.ok{border-color:#15834f;background:#f2fbf6}
+ol.seq li.bad{border-color:#d64545;background:#fff6f6}
+.seq .txt{flex:1}
+.moves{display:flex;flex-direction:column;gap:3px}
+.moves button{width:31px;height:24px;line-height:1;border:1px solid #e6d7b8;background:#fff;border-radius:6px;cursor:pointer;font-size:.85rem;font-weight:700;color:#5f4a12;font-family:inherit}
+.moves button:hover{background:#fff1cf;border-color:#e8890c}
+
+/* ===== Decks (speaking) ===== */
+.deck-card{background:linear-gradient(135deg,#fff8e8,#fffdf7);border:2px dashed #f0a500;border-radius:14px;padding:28px 24px;font-size:1.2rem;font-weight:600;text-align:center;min-height:104px;display:flex;align-items:center;justify-content:center;color:#332e24}
+.deck-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.counter{font-size:1.05rem;color:#5f564a;font-weight:700;min-width:78px;text-align:center}
+
+/* ===== Opinion ===== */
+.opp{border:1.5px solid #eee1c6;border-radius:12px;padding:12px 14px;margin-bottom:10px;background:#fffdf7}
+.otext{margin:0 0 10px;font-weight:600;font-size:1.1rem}
+.oans{display:flex;gap:8px;flex-wrap:wrap}
+.oans button{border:1.5px solid #e6d7b8;background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:1rem;font-weight:700;color:#3d372e;transition:.12s}
+.oans button:hover{border-color:#e8890c}
+.oans button.picked-agree{background:#15834f;border-color:#15834f;color:#fff}
+.oans button.picked-unsure{background:#e8890c;border-color:#e8890c;color:#fff}
+.oans button.picked-disagree{background:#d64545;border-color:#d64545;color:#fff}
+#opinionSummary{background:#f4f9ff;border:1.5px solid #c9dcff;border-radius:12px;padding:13px 15px;font-size:1.05rem;margin-top:6px}
+#opinionSummary ul{margin:8px 0 0;padding-left:18px}
+
+/* ===== Writer ===== */
+.writer input[type="text"],.writer textarea{width:100%;border:1.5px solid #e6d7b8;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:1.1rem;font-weight:600;background:#fffdf7;color:#1f1b15}
+.writer textarea{min-height:140px;resize:vertical}
+.writer label{display:block;font-weight:700;font-size:1.05rem;color:#6b4f10;margin:12px 0 5px}
+.wc{font-size:1rem;font-weight:700;color:#5f564a;margin:6px 0 0}
+.wc.mid{color:#e8890c}
+.wc.good{color:#15834f}
+.example{display:none;background:#f2fbf6;border:1.5px solid #b7e6cd;border-radius:12px;padding:15px 17px;margin-top:12px;font-size:1.07rem}
+.example.show{display:block}
+.example b{color:#0f6b40}
+
+/* ===== Audit ===== */
+table.audit{width:100%;border-collapse:collapse}
+table.audit th,table.audit td{border:1.5px solid #eee1c6;padding:9px;text-align:left;font-size:1.05rem;vertical-align:middle}
+table.audit th{background:#fff8e8;color:#6b4f10}
+table.audit input{width:100%;border:1.5px solid #d8c9a4;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:1.02rem;font-weight:600;background:#fff;color:#1f1b15}
+.audit-msg{font-size:1.02rem;font-weight:700;color:#0f6b40;margin-left:10px}
+
+footer{text-align:center;font-size:.95rem;color:#6b6152;padding:18px 14px 30px;border-top:1.5px solid #eee1c6;background:#fffdf7}
+
+@media(max-width:640px){
+  .match{grid-template-columns:1fr}
+  .top h1{font-size:1.3rem}
+  .article p{text-align:left}
+  .tab-btn{font-size:.95rem;padding:8px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <h1>🪶 Freegan Reading &amp; Vocabulary Kit</h1>
+      <p class="sub">Interactive exercises: reading gaps · vocabulary · quiz · matching · speaking · writing</p>
+    </div>
+    <div class="score-pill" id="scorePill">⭐ 0 / 60</div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button type="button" class="tab-btn active" data-tab="reading">📖 Reading (Ex. 3)</button>
+  <button type="button" class="tab-btn" data-tab="quiz">❓ True or False</button>
+  <button type="button" class="tab-btn" data-tab="practice">🔗 Match &amp; Order</button>
+  <button type="button" class="tab-btn" data-tab="speak">💬 Speaking</button>
+  <button type="button" class="tab-btn" data-tab="vocab">📝 Vocabulary (Ex. 4–6)</button>
+  <button type="button" class="tab-btn" data-tab="write">✍️ Writing</button>
+</nav>
+
+<main>
+
+<!-- ============ TAB 1: READING (EX 3) ============ -->
+<section class="tab active" id="tab-reading">
+  <div class="card fill" id="ex3">
+    <h2>Exercise 3 · Six sentences have been removed</h2>
+    <p class="note"><b>How to play:</b> click a sentence (A–G) below, then click the gap in the text. One sentence is extra — you won't use it. When you finish, press <b>Check</b>.</p>
+
+    <div class="bank">
+      <button type="button" class="chip sent" data-word="A"><span class="badge">A</span>Armed with Ross and Ash's freegan tips, my challenge was to live as a freegan for three days in my home town of Brighton.</button>
+      <button type="button" class="chip sent" data-word="B"><span class="badge">B</span>We decided to visit a different supermarket bin and again found lots of vegetables and fruit.</button>
+      <button type="button" class="chip sent" data-word="C"><span class="badge">C</span>Sometimes, disposal is the cheapest option available to the food industry.</button>
+      <button type="button" class="chip sent" data-word="D"><span class="badge">D</span>People go through the rubbish and recycle everything.</button>
+      <button type="button" class="chip sent" data-word="E"><span class="badge">E</span>The men were looking through the frozen foods, crisps and boxes of eggs.</button>
+      <button type="button" class="chip sent" data-word="F"><span class="badge">F</span>A couple of passers-by threw us pitying looks.</button>
+      <button type="button" class="chip sent" data-word="G"><span class="badge">G</span>The packaging was still intact and the sell-by date was that day.</button>
+    </div>
+
+    <article class="article">
+      <p>Under the cover of night, I lift the lid of the dustbin and shine in my torch. It's below zero and my hands are shaking as I rummage inside. I'm on the hunt for food. But I'm not homeless and I could certainly afford to go to the shops if I wanted to. So, why am I doing this? Quite simply, I'm living as a freegan.</p>
+
+      <p>Freeganism – a combination of the words 'free' and 'vegan' – is a movement whose devotees take responsibility for the impact of their consumer choices and find alternative ways of meeting their everyday needs. Around 17 million tons of food are buried in British landfill sites every year, four million of which are edible. <span class="gwrap"><span class="gnum">1</span><span class="blank" data-answer="C"></span></span> Searching in bins for food sounds disgusting, not to mention embarrassing. There's also the possibility of food poisoning. So, just how easy is it to live on discarded food? I met up with two London freegans, Ash Falkingham, 21, and Ross Parry, 46, for a crash course. It was 5 pm and dark enough for no one to see us. Ash and Ross went to a supermarket wheelie bin in South London, lifted the lid and started sorting through the contents. Clear plastic bags contained frozen ready meals. <span class="gwrap"><span class="gnum">2</span><span class="blank" data-answer="G"></span></span> Underneath were 10 tubs of luxury ice cream.</p>
+
+      <p>Ash and Ross live entirely from 'urban foraging'. They visit markets after closing time and the bins of supermarkets and high-street stores. A trip to India inspired Ross to adopt the freegan lifestyle. "In India, they don't waste anything. <span class="gwrap"><span class="gnum">3</span><span class="blank" data-answer="D"></span></span> That's how they live. In the West, everything goes to landfill sites."</p>
+
+      <p>Back in their van, I tucked into some chocolate-mocha slices while Ross and Ash told me about the time a group of freegans found a bin full of 200 frozen chickens and another with a flat-screen TV. <span class="gwrap"><span class="gnum">4</span><span class="blank" data-answer="A"></span></span> Too embarrassed to go on my own, I roped in my friend Dave!</p>
+
+      <p>As Dave and I set off on the first day, it was freezing cold. Eventually, we found a supermarket rubbish bin that hadn't been locked away and … bingo! There was a plastic bag full of vegetables so, while Dave held the lid open, I climbed up, balanced on the side and reached in. <span class="gwrap"><span class="gnum">5</span><span class="blank" data-answer="F"></span></span> But the sealed bag was full of potatoes, apples and carrots, and there was nothing wrong with them. As we got our free food, we discussed possible menus and decided on soup. Dessert was baked freegan apples with cinnamon and almonds – delicious.</p>
+
+      <p>On the second morning, I didn't feel ill – a good start – so we tucked into our freegan breakfast of avocados and bread. <span class="gwrap"><span class="gnum">6</span><span class="blank" data-answer="B"></span></span> On the menu that night was a spicy noodle soup with green peppers, carrots from the previous day and some steamed cabbage on the side.</p>
+
+      <p>On the final day, I got my first freegan lamp and again, we found enough food to dine like kings: sausages, greens and roasted onion. Although three days is a short time to live as a freegan, I've already got a much better sense of how much food is unnecessarily condemned to landfill. I'm tempted to continue with my freegan lifestyle.</p>
+    </article>
+
+    <div class="controls">
+      <button type="button" class="btn" data-action="check">✔ Check</button>
+      <button type="button" class="btn ghost" data-action="show">🔑 Show answers</button>
+      <button type="button" class="btn ghost" data-action="reset">↺ Reset</button>
+    </div>
+    <div class="banner" data-banner></div>
+  </div>
+</section>
+
+<!-- ============ TAB 2: TRUE/FALSE QUIZ ============ -->
+<section class="tab" id="tab-quiz">
+  <div class="card">
+    <h2>Activity 1 · True or False?</h2>
+    <p class="note">Read each statement and choose <b>True</b> or <b>False</b>, then press <b>Check</b>. After checking, an explanation appears for every statement.</p>
+    <ul id="quizList"></ul>
+    <div class="controls">
+      <button type="button" class="btn" id="quizCheck">✔ Check</button>
+      <button type="button" class="btn ghost" id="quizReset">↺ Reset</button>
+    </div>
+    <div class="banner" id="quizBanner"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 3: MATCH & ORDER ============ -->
+<section class="tab" id="tab-practice">
+
+  <div class="card">
+    <h2>Activity 2 · Match the words</h2>
+    <p class="note">Click a <b>word</b> on the left, then click its <b>definition</b> on the right. Correct pairs turn green.</p>
+    <div class="match" id="matchGrid">
+      <div class="mcol">
+        <button type="button" class="mword" data-pair="w1">landfill</button>
+        <button type="button" class="mword" data-pair="w2">edible</button>
+        <button type="button" class="mword" data-pair="w3">sell-by date</button>
+        <button type="button" class="mword" data-pair="w4">rummage</button>
+        <button type="button" class="mword" data-pair="w5">urban foraging</button>
+        <button type="button" class="mword" data-pair="w6">sealed</button>
+        <button type="button" class="mword" data-pair="w7">condemn</button>
+        <button type="button" class="mword" data-pair="w8">tempted to</button>
+      </div>
+      <div class="mcol">
+        <button type="button" class="mdef" data-pair="w4">to search through something by moving things around</button>
+        <button type="button" class="mdef" data-pair="w1">a place where rubbish is buried in the ground</button>
+        <button type="button" class="mdef" data-pair="w7">to declare something useless, unsafe or not fit for use</button>
+        <button type="button" class="mdef" data-pair="w3">the last date a shop should sell a product</button>
+        <button type="button" class="mdef" data-pair="w8">to feel that you want to do something</button>
+        <button type="button" class="mdef" data-pair="w2">safe or fit to eat</button>
+        <button type="button" class="mdef" data-pair="w5">looking for free food in bins and markets around the city</button>
+        <button type="button" class="mdef" data-pair="w6">closed firmly so nothing can get in or out</button>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="btn ghost" id="matchReset">↺ Reset</button>
+      <span class="tip" id="matchCount">Matched: 0 / 8</span>
+    </div>
+    <div class="banner" id="matchBanner"></div>
+  </div>
+
+  <div class="card">
+    <h2>Activity 3 · Put the story in order</h2>
+    <p class="note">Use the <b>▲ ▼</b> buttons to arrange the events in the order they happened in the reading, then press <b>Check</b>.</p>
+    <ol class="seq" id="seqList">
+      <li data-order="4"><span class="txt">They cook a spicy noodle soup with the vegetables they found.</span><span class="moves"><button type="button" data-dir="-1">▲</button><button type="button" data-dir="1">▼</button></span></li>
+      <li data-order="1"><span class="txt">The narrator meets Ash and Ross in London for a crash course.</span><span class="moves"><button type="button" data-dir="-1">▲</button><button type="button" data-dir="1">▼</button></span></li>
+      <li data-order="6"><span class="txt">He decides he is tempted to continue the freegan lifestyle.</span><span class="moves"><button type="button" data-dir="-1">▲</button><button type="button" data-dir="1">▼</button></span></li>
+      <li data-order="3"><span class="txt">He enjoys a freegan breakfast of avocados and bread.</span><span class="moves"><button type="button" data-dir="-1">▲</button><button type="button" data-dir="1">▼</button></span></li>
+      <li data-order="2"><span class="txt">He finds a sealed bag of vegetables in his first bin.</span><span class="moves"><button type="button" data-dir="-1">▲</button><button type="button" data-dir="1">▼</button></span></li>
+      <li data-order="5"><span class="txt">On the final day he finds his first freegan lamp.</span><span class="moves"><button type="button" data-dir="-1">▲</button><button type="button" data-dir="1">▼</button></span></li>
+    </ol>
+    <div class="controls">
+      <button type="button" class="btn" id="seqCheck">✔ Check</button>
+      <button type="button" class="btn ghost" id="seqShuffle">🔀 Shuffle</button>
+    </div>
+    <div class="banner" id="seqBanner"></div>
+  </div>
+</section>
+
+<!-- ============ TAB 4: SPEAKING ============ -->
+<section class="tab" id="tab-speak">
+
+  <div class="card">
+    <h2>Activity 4 · Discussion questions</h2>
+    <p class="note">Work in pairs. Take turns answering the questions — give reasons and examples from the text.</p>
+    <div class="deck-card" id="discCard">…</div>
+    <div class="deck-nav">
+      <button type="button" class="btn ghost" id="discPrev">← Prev</button>
+      <span class="counter" id="discCount">1 / 7</span>
+      <button type="button" class="btn ghost" id="discShuffle">🔀</button>
+      <button type="button" class="btn blue" id="discNext">Next →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Activity 5 · Agree or Disagree?</h2>
+    <p class="note">Stand on the "agree" or "disagree" side of the classroom — or just tap your choice here, then compare with a partner.</p>
+    <div id="opinionList"></div>
+    <div id="opinionSummary"><b>Your votes:</b> <span class="muted">no votes yet</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Activity 8 · Role-play: journalist ↔ freegan</h2>
+    <p class="note">Student A is a journalist, student B is Ash, Ross or the narrator. Ask and answer, then swap roles.</p>
+    <div class="deck-card" id="intCard">…</div>
+    <div class="deck-nav">
+      <button type="button" class="btn ghost" id="intPrev">← Prev</button>
+      <span class="counter" id="intCount">1 / 8</span>
+      <button type="button" class="btn ghost" id="intShuffle">🔀</button>
+      <button type="button" class="btn blue" id="intNext">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TAB 5: VOCABULARY (EX 4-6) ============ -->
+<section class="tab" id="tab-vocab">
+
+  <div class="card fill" id="ex4">
+    <h2>Exercise 4 · Fill in the gaps</h2>
+    <p class="note"><b>Word bank:</b> <i>discarded, tucking into, edible, afford to, rummaged, pitying, recycle, tempted to</i> — each word is used <b>once</b>. Click a word, then click a gap.</p>
+
+    <div class="bank">
+      <button type="button" class="chip" data-word="discarded">discarded</button>
+      <button type="button" class="chip" data-word="tucking into">tucking into</button>
+      <button type="button" class="chip" data-word="edible">edible</button>
+      <button type="button" class="chip" data-word="afford to">afford to</button>
+      <button type="button" class="chip" data-word="rummaged">rummaged</button>
+      <button type="button" class="chip" data-word="pitying">pitying</button>
+      <button type="button" class="chip" data-word="recycle">recycle</button>
+      <button type="button" class="chip" data-word="tempted to">tempted to</button>
+    </div>
+
+    <ol class="items">
+      <li>We can't <span class="blank" data-answer="afford to"></span> buy a new refrigerator this month; we'll have to wait until payday.</li>
+      <li>Shelley <span class="blank" data-answer="rummaged"></span> through the pile of second-hand clothes for something she liked.</li>
+      <li>Simon took out the biscuits and <span class="blank" data-answer="discarded"></span> the packaging in the nearest bin.</li>
+      <li>Jo gave the homeless girl a <span class="blank" data-answer="pitying"></span> look; she felt so sorry for her.</li>
+      <li>Sam must be hungry! Look at him <span class="blank" data-answer="tucking into"></span> his scrambled eggs!</li>
+      <li>Don't throw away things you don't need; <span class="blank" data-answer="recycle"></span> them.</li>
+      <li>Don't eat wild mushrooms; many aren't <span class="blank" data-answer="edible"></span>.</li>
+      <li>The chocolates were so delicious that Katy was <span class="blank" data-answer="tempted to"></span> eat them all!</li>
+    </ol>
+
+    <div class="controls">
+      <button type="button" class="btn" data-action="check">✔ Check</button>
+      <button type="button" class="btn ghost" data-action="show">🔑 Show answers</button>
+      <button type="button" class="btn ghost" data-action="reset">↺ Reset</button>
+    </div>
+    <div class="banner" data-banner></div>
+  </div>
+
+  <div class="card fill" id="ex5">
+    <h2>Exercise 5 · Build the phrases</h2>
+    <p class="note">Use the word bank to make phrases from the reading. Click a word, then click the gap. Each word is used <b>once</b>.</p>
+
+    <div class="bank">
+      <button type="button" class="chip" data-word="flat-screen">flat-screen</button>
+      <button type="button" class="chip" data-word="steamed">steamed</button>
+      <button type="button" class="chip" data-word="landfill">landfill</button>
+      <button type="button" class="chip" data-word="closing">closing</button>
+      <button type="button" class="chip" data-word="needs">needs</button>
+      <button type="button" class="chip" data-word="roasted">roasted</button>
+      <button type="button" class="chip" data-word="waste">waste</button>
+      <button type="button" class="chip" data-word="poisoning">poisoning</button>
+      <button type="button" class="chip" data-word="sell-by">sell-by</button>
+      <button type="button" class="chip" data-word="frozen">frozen</button>
+      <button type="button" class="chip" data-word="high-street">high-street</button>
+      <button type="button" class="chip" data-word="sealed">sealed</button>
+    </div>
+
+    <ol class="items plain" style="columns:2;column-gap:28px">
+      <li>1. food <span class="blank" data-answer="poisoning"></span></li>
+      <li>2. <span class="blank" data-answer="sell-by"></span> date</li>
+      <li>3. everyday <span class="blank" data-answer="needs"></span></li>
+      <li>4. <span class="blank" data-answer="landfill"></span> site</li>
+      <li>5. consumer <span class="blank" data-answer="waste"></span></li>
+      <li>6. <span class="blank" data-answer="frozen"></span> ready meals</li>
+      <li>7. <span class="blank" data-answer="closing"></span> time</li>
+      <li>8. <span class="blank" data-answer="high-street"></span> stores</li>
+      <li>9. <span class="blank" data-answer="sealed"></span> bag</li>
+      <li>10. <span class="blank" data-answer="flat-screen"></span> TV</li>
+      <li>11. <span class="blank" data-answer="roasted"></span> onion</li>
+      <li>12. <span class="blank" data-answer="steamed"></span> cabbage</li>
+    </ol>
+
+    <div class="controls">
+      <button type="button" class="btn" data-action="check">✔ Check</button>
+      <button type="button" class="btn ghost" data-action="show">🔑 Show answers</button>
+      <button type="button" class="btn ghost" data-action="reset">↺ Reset</button>
+    </div>
+    <div class="banner" data-banner></div>
+  </div>
+
+  <div class="card fill" id="ex6">
+    <h2>Exercise 6 · Complete the sentences</h2>
+    <p class="note">Same word bank — now in full sentences (with hints in Russian). Click a word, then click the gap. Each word is used <b>once</b>.</p>
+
+    <div class="bank">
+      <button type="button" class="chip" data-word="poisoning">poisoning</button>
+      <button type="button" class="chip" data-word="sell-by">sell-by</button>
+      <button type="button" class="chip" data-word="needs">needs</button>
+      <button type="button" class="chip" data-word="landfill">landfill</button>
+      <button type="button" class="chip" data-word="waste">waste</button>
+      <button type="button" class="chip" data-word="frozen">frozen</button>
+      <button type="button" class="chip" data-word="closing">closing</button>
+      <button type="button" class="chip" data-word="high-street">high-street</button>
+      <button type="button" class="chip" data-word="sealed">sealed</button>
+      <button type="button" class="chip" data-word="flat-screen">flat-screen</button>
+      <button type="button" class="chip" data-word="roasted">roasted</button>
+      <button type="button" class="chip" data-word="steamed">steamed</button>
+    </div>
+
+    <ol class="items plain">
+      <li>1. Some people worry that eating discarded food from bins could cause <span class="blank" data-answer="poisoning" data-phrase="food poisoning"></span> <span class="hint">(пищевое отравление)</span>.</li>
+      <li>2. Supermarkets often throw away perfectly good products just because they have passed their <span class="blank" data-answer="sell-by" data-phrase="sell-by date"></span> <span class="hint">(срок годности / дата реализации)</span>.</li>
+      <li>3. Freegans try to meet their <span class="blank" data-answer="needs" data-phrase="everyday needs"></span> <span class="hint">(повседневные потребности / нужды)</span> without buying new things or supporting consumerism.</li>
+      <li>4. Millions of tons of edible food end up buried in a <span class="blank" data-answer="landfill" data-phrase="landfill site"></span> <span class="hint">(свалка / мусорный полигон)</span> every year.</li>
+      <li>5. Freeganism is a lifestyle that protests against unnecessary <span class="blank" data-answer="waste" data-phrase="consumer waste"></span> <span class="hint">(потребительские отходы)</span>.</li>
+      <li>6. During a bin raid, freegans frequently find unopened <span class="blank" data-answer="frozen" data-phrase="frozen ready meals"></span> <span class="hint">(замороженные готовые блюда)</span>.</li>
+      <li>7. Urban foragers usually visit supermarket bins right after <span class="blank" data-answer="closing" data-phrase="closing time"></span> <span class="hint">(время закрытия)</span>.</li>
+      <li>8. Many <span class="blank" data-answer="high-street" data-phrase="high-street stores"></span> <span class="hint">(магазины на центральных улицах)</span> throw away unsold items at the end of the day.</li>
+      <li>9. Freegans only take food if it is clean and inside a <span class="blank" data-answer="sealed" data-phrase="sealed bag"></span> <span class="hint">(герметично закрытый / запечатанный пакет)</span>.</li>
+      <li>10. One freegan even managed to find a working <span class="blank" data-answer="flat-screen" data-phrase="flat-screen TV"></span> <span class="hint">(телевизор с плоским экраном)</span> in a skip.</li>
+      <li>11. For dinner, they cooked reclaimed vegetables, including <span class="blank" data-answer="roasted" data-phrase="roasted onion"></span> <span class="hint">(жареный / запеченный лук)</span>.</li>
+      <li>12. They also served <span class="blank" data-answer="steamed" data-phrase="steamed cabbage"></span> <span class="hint">(приготовленную на пару капусту)</span> made from discarded supermarket produce.</li>
+    </ol>
+
+    <div class="controls">
+      <button type="button" class="btn" data-action="check">✔ Check</button>
+      <button type="button" class="btn ghost" data-action="show">🔑 Show answers</button>
+      <button type="button" class="btn ghost" data-action="reset">↺ Reset</button>
+    </div>
+    <div class="banner" data-banner></div>
+  </div>
+</section>
+
+<!-- ============ TAB 6: WRITING ============ -->
+<section class="tab" id="tab-write">
+
+  <div class="card writer">
+    <h2>Activity 7 · Headline + summary</h2>
+    <p class="note">Write a newspaper headline for the article, then a summary of about <b>80 words</b> answering: <i>What is freeganism? What did the narrator do? What did he learn?</i></p>
+    <label for="sumHead">Your headline</label>
+    <input type="text" id="sumHead" placeholder="e.g. Would you eat food from a bin?">
+    <label for="sumText">Your summary</label>
+    <textarea id="sumText" placeholder="Start writing here…"></textarea>
+    <p class="wc" id="wordCount">0 / 80 words</p>
+    <div class="controls">
+      <button type="button" class="btn ghost" id="exBtn">💡 Show an example</button>
+      <button type="button" class="btn ghost" id="clearBtn">↺ Clear</button>
+    </div>
+    <div class="example" id="exBox">
+      <p><b>Headline:</b> Dinner from the Dustbin: Three Days Living as a Freegan</p>
+      <p><b>Summary:</b> Freeganism, a combination of 'free' and 'vegan', is a lifestyle against consumer waste. Around 17 million tons of food are buried in British landfill every year, four million of them edible. After a crash course with London freegans Ash and Ross, the narrator spent three days foraging in Brighton with his friend Dave. Despite the cold and some embarrassing moments, he ate well — vegetable soup, baked apples and sausages. He now understands how much good food is thrown away and is tempted to continue.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Activity 6 · Food-waste audit (homework)</h2>
+    <p class="note">For three days, note what food your family throws away and why. Next lesson, compare in groups and write three suggestions for wasting less.</p>
+    <table class="audit">
+      <thead>
+        <tr><th style="width:70px">Day</th><th>What was thrown away?</th><th>Why? (expired / too much / went off / didn't like it…)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><b>1</b></td><td><input type="text" id="a1w" placeholder="e.g. half a loaf of bread"></td><td><input type="text" id="a1r" placeholder="e.g. we bought too much"></td></tr>
+        <tr><td><b>2</b></td><td><input type="text" id="a2w" placeholder="…"></td><td><input type="text" id="a2r" placeholder="…"></td></tr>
+        <tr><td><b>3</b></td><td><input type="text" id="a3w" placeholder="…"></td><td><input type="text" id="a3r" placeholder="…"></td></tr>
+      </tbody>
+    </table>
+    <div class="controls">
+      <button type="button" class="btn" id="auditSave">💾 Save</button>
+      <button type="button" class="btn ghost" id="auditClear">↺ Clear</button>
+      <span class="audit-msg" id="auditMsg"></span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Interactive kit for the reading "Freegans" (exercises 3–6 + follow-up activities) · Scores are saved only for this session — refresh to start again.
+</footer>
+
+<script>
+/* ================= Tabs ================= */
+var tabBtns = document.querySelectorAll('.tab-btn');
+var tabs = document.querySelectorAll('.tab');
+tabBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    tabBtns.forEach(function(b){ b.classList.remove('active'); });
+    tabs.forEach(function(t){ t.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ================= Score ================= */
+var TOTAL = 60;
+var best = {};
+function setBest(key, val){
+  if(val > (best[key] || 0)) best[key] = val;
+  renderScore();
+}
+function renderScore(){
+  var s = 0;
+  for(var k in best) s += best[k];
+  document.getElementById('scorePill').textContent = '\u2B50 ' + s + ' / ' + TOTAL;
+  document.getElementById('progressBar').style.width = (s / TOTAL * 100) + '%';
+}
+renderScore();
+
+/* ================= Fill-in engine (Ex. 3-6) ================= */
+function initFill(rootId, scoreKey){
+  var root = document.getElementById(rootId);
+  if(!root) return;
+  var sel = null;
+  var banner = root.querySelector('[data-banner]');
+
+  function chipFor(word){
+    var chips = root.querySelectorAll('.chip');
+    for(var i=0;i<chips.length;i++){ if(chips[i].dataset.word === word) return chips[i]; }
+    return null;
+  }
+  function showBanner(kind, text){
+    banner.className = 'banner show ' + kind;
+    banner.textContent = text;
+  }
+
+  root.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      if(chip.classList.contains('used')) return;
+      if(sel === chip){ chip.classList.remove('sel'); sel = null; return; }
+      if(sel) sel.classList.remove('sel');
+      chip.classList.add('sel');
+      sel = chip;
+    });
+  });
+
+  root.querySelectorAll('.blank').forEach(function(blank){
+    blank.title = 'click to fill in / clear';
+    blank.addEventListener('click', function(){
+      var placed = blank.dataset.placed;
+      if(sel){
+        if(placed){ var old = chipFor(placed); if(old) old.classList.remove('used'); }
+        blank.dataset.placed = sel.dataset.word;
+        blank.textContent = sel.dataset.label || sel.dataset.word;
+        blank.classList.add('filled');
+        blank.classList.remove('ok','bad','keyed');
+        sel.classList.add('used');
+        sel.classList.remove('sel');
+        sel = null;
+      } else if(placed){
+        var c = chipFor(placed); if(c) c.classList.remove('used');
+        blank.textContent = '';
+        delete blank.dataset.placed;
+        blank.classList.remove('filled','ok','bad','keyed');
+      }
+    });
+  });
+
+  var checkBtn = root.querySelector('[data-action="check"]');
+  var showBtn  = root.querySelector('[data-action="show"]');
+  var resetBtn = root.querySelector('[data-action="reset"]');
+
+  if(checkBtn) checkBtn.addEventListener('click', function(){
+    var ok = 0, wrong = [];
+    var blanks = root.querySelectorAll('.blank');
+    blanks.forEach(function(b, i){
+      var good = (b.dataset.placed || '') === b.dataset.answer;
+      b.classList.toggle('ok', good);
+      b.classList.toggle('bad', !good);
+      if(good) ok++; else wrong.push(i + 1);
+    });
+    setBest(scoreKey, ok);
+    var noun = root.querySelector('.article') ? 'gap(s)' : 'item(s)';
+    if(ok === blanks.length) showBanner('good', '\u2705 Perfect! ' + ok + ' / ' + blanks.length);
+    else showBanner('bad', '\u2713 ' + ok + ' / ' + blanks.length + ' \u2014 try again: ' + noun + ' ' + wrong.join(', '));
+  });
+
+  if(showBtn) showBtn.addEventListener('click', function(){
+    root.querySelectorAll('.blank').forEach(function(b){
+      b.dataset.placed = b.dataset.answer;
+      b.textContent = b.dataset.phrase || b.dataset.answer;
+      b.classList.add('filled','keyed');
+      b.classList.remove('ok','bad');
+      var c = chipFor(b.dataset.answer); if(c) c.classList.add('used');
+    });
+    showBanner('info', '\uD83D\uDD11 Answers shown \u2014 press Reset to try again.');
+  });
+
+  if(resetBtn) resetBtn.addEventListener('click', function(){
+    root.querySelectorAll('.blank').forEach(function(b){
+      b.textContent = '';
+      delete b.dataset.placed;
+      b.classList.remove('filled','ok','bad','keyed');
+    });
+    root.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('used','sel'); });
+    sel = null;
+    banner.className = 'banner';
+  });
+}
+initFill('ex3','ex3');
+initFill('ex4','ex4');
+initFill('ex5','ex5');
+initFill('ex6','ex6');
+
+/* ================= True / False quiz ================= */
+var QUIZ = [
+  {t:'The narrator searches bins because he is homeless and has no money.', a:'F',
+   why:'He says: \'I\'m not homeless and I could certainly afford to go to the shops.\''},
+  {t:'Four million tons of the food buried in British landfill sites is edible.', a:'T',
+   why:'Yes \u2014 \'four million of which are edible\'.'},
+  {t:'The narrator met two London freegans for a crash course.', a:'T',
+   why:'Yes \u2014 Ash Falkingham, 21, and Ross Parry, 46.'},
+  {t:'The narrator found a flat-screen TV in a bin.', a:'F',
+   why:'A group of freegans found the TV; the narrator found his first freegan lamp.'},
+  {t:'The narrator felt ill on the second morning.', a:'F',
+   why:'He says: \'I didn\'t feel ill \u2014 a good start.\''},
+  {t:'The sealed bag contained potatoes, apples and carrots.', a:'T',
+   why:'Yes \u2014 \'there was nothing wrong with them\'.'},
+  {t:'Freegans usually visit supermarket bins at midday.', a:'F',
+   why:'They go after closing time \u2014 it was 5 pm and dark enough for no one to see them.'},
+  {t:'The narrator is tempted to continue the freegan lifestyle.', a:'T',
+   why:'It is the last sentence of the article.'}
+];
+var quizList = document.getElementById('quizList');
+QUIZ.forEach(function(q, i){
+  var li = document.createElement('li');
+  li.dataset.answer = q.a;
+  li.dataset.why = q.why;
+  li.innerHTML = '<span class="qnum">' + (i+1) + '</span>' +
+    '<div class="qbody"><p class="qt">' + q.t + '</p>' +
+    '<div class="tf"><button type="button" data-v="T">True</button>' +
+    '<button type="button" data-v="F">False</button></div>' +
+    '<p class="why"></p></div>';
+  quizList.appendChild(li);
+});
+quizList.addEventListener('click', function(e){
+  var btn = e.target.closest('.tf button');
+  if(!btn) return;
+  var li = btn.closest('li');
+  li.querySelectorAll('.tf button').forEach(function(b){ b.classList.remove('picked'); });
+  btn.classList.add('picked');
+  li.dataset.picked = btn.dataset.v;
+  li.classList.remove('ok','bad');
+});
+document.getElementById('quizCheck').addEventListener('click', function(){
+  var ok = 0, wrong = [];
+  quizList.querySelectorAll('li').forEach(function(li, i){
+    var good = li.dataset.picked === li.dataset.answer;
+    li.classList.toggle('ok', good);
+    li.classList.toggle('bad', !good);
+    var why = li.querySelector('.why');
+    why.textContent = (good ? '\u2713 ' : '\u2717 Correct answer: ' + li.dataset.answer + ' \u2014 ') + li.dataset.why;
+    why.style.display = 'block';
+    if(good) ok++; else wrong.push(i+1);
+  });
+  setBest('quiz', ok);
+  var banner = document.getElementById('quizBanner');
+  if(ok === QUIZ.length){ banner.className = 'banner show good'; banner.textContent = '\u2705 Perfect! ' + ok + ' / ' + QUIZ.length; }
+  else { banner.className = 'banner show bad'; banner.textContent = '\u2713 ' + ok + ' / ' + QUIZ.length + ' \u2014 read the explanations and try again.'; }
+});
+document.getElementById('quizReset').addEventListener('click', function(){
+  quizList.querySelectorAll('li').forEach(function(li){
+    li.classList.remove('ok','bad');
+    delete li.dataset.picked;
+    li.querySelectorAll('.tf button').forEach(function(b){ b.classList.remove('picked'); });
+    var why = li.querySelector('.why'); why.style.display = 'none'; why.textContent = '';
+  });
+  document.getElementById('quizBanner').className = 'banner';
+});
+
+/* ================= Matching ================= */
+var mSel = null, mDone = 0;
+var matchBanner = document.getElementById('matchBanner');
+var matchCount = document.getElementById('matchCount');
+function flashWrong(el){
+  el.classList.add('wrong');
+  setTimeout(function(){ el.classList.remove('wrong'); }, 450);
+}
+document.querySelectorAll('.mword').forEach(function(w){
+  w.addEventListener('click', function(){
+    if(w.classList.contains('done')) return;
+    if(mSel === w){ w.classList.remove('sel'); mSel = null; return; }
+    document.querySelectorAll('.mword.sel').forEach(function(x){ x.classList.remove('sel'); });
+    w.classList.add('sel'); mSel = w;
+  });
+});
+document.querySelectorAll('.mdef').forEach(function(d){
+  d.addEventListener('click', function(){
+    if(d.classList.contains('done')) return;
+    if(!mSel){ flashWrong(d); return; }
+    if(mSel.dataset.pair === d.dataset.pair){
+      mSel.classList.remove('sel');
+      mSel.classList.add('done');
+      d.classList.add('done');
+      mDone++;
+      mSel = null;
+      matchCount.textContent = 'Matched: ' + mDone + ' / 8';
+      setBest('match', mDone);
+      if(mDone === 8){
+        matchBanner.className = 'banner show good';
+        matchBanner.textContent = '\uD83C\uDF89 All 8 matched! 8 / 8';
+      }
+    } else {
+      flashWrong(d);
+      mSel.classList.remove('sel');
+      mSel = null;
+    }
+  });
+});
+document.getElementById('matchReset').addEventListener('click', function(){
+  document.querySelectorAll('.mword,.mdef').forEach(function(el){ el.classList.remove('sel','done','wrong'); });
+  mSel = null; mDone = 0;
+  matchCount.textContent = 'Matched: 0 / 8';
+  matchBanner.className = 'banner';
+});
+
+/* ================= Sequencing ================= */
+var seqList = document.getElementById('seqList');
+var seqBanner = document.getElementById('seqBanner');
+seqList.addEventListener('click', function(e){
+  var btn = e.target.closest('button[data-dir]');
+  if(!btn) return;
+  var li = btn.closest('li');
+  var dir = parseInt(btn.dataset.dir, 10);
+  if(dir < 0 && li.previousElementSibling) seqList.insertBefore(li, li.previousElementSibling);
+  if(dir > 0 && li.nextElementSibling) seqList.insertBefore(li.nextElementSibling, li);
+  li.classList.remove('ok','bad');
+});
+document.getElementById('seqCheck').addEventListener('click', function(){
+  var ok = 0, wrong = [];
+  Array.prototype.forEach.call(seqList.children, function(li, i){
+    var good = parseInt(li.dataset.order, 10) === i + 1;
+    li.classList.toggle('ok', good);
+    li.classList.toggle('bad', !good);
+    if(good) ok++; else wrong.push(i+1);
+  });
+  setBest('seq', ok);
+  if(ok === 6){ seqBanner.className = 'banner show good'; seqBanner.textContent = '\u2705 Perfect! 6 / 6'; }
+  else { seqBanner.className = 'banner show bad'; seqBanner.textContent = '\u2713 ' + ok + ' / 6 \u2014 position(s) wrong: ' + wrong.join(', '); }
+});
+document.getElementById('seqShuffle').addEventListener('click', function(){
+  var items = Array.prototype.slice.call(seqList.children);
+  for(var i = items.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = items[i]; items[i] = items[j]; items[j] = tmp;
+  }
+  var allRight = items.every(function(li, idx){ return parseInt(li.dataset.order,10) === idx + 1; });
+  if(allRight){ var t = items[0]; items[0] = items[1]; items[1] = t; }
+  items.forEach(function(li){ li.classList.remove('ok','bad'); seqList.appendChild(li); });
+  seqBanner.className = 'banner';
+});
+
+/* ================= Decks (discussion / interview) ================= */
+function initDeck(ids, items){
+  var idx = 0;
+  var card = document.getElementById(ids.card);
+  var count = document.getElementById(ids.count);
+  function render(){
+    card.textContent = items[idx];
+    count.textContent = (idx + 1) + ' / ' + items.length;
+  }
+  document.getElementById(ids.prev).addEventListener('click', function(){
+    idx = (idx - 1 + items.length) % items.length; render();
+  });
+  document.getElementById(ids.next).addEventListener('click', function(){
+    idx = (idx + 1) % items.length; render();
+  });
+  document.getElementById(ids.shuffle).addEventListener('click', function(){
+    var n;
+    do { n = Math.floor(Math.random() * items.length); }
+    while(items.length > 1 && n === idx);
+    idx = n; render();
+  });
+  render();
+}
+initDeck({card:'discCard', count:'discCount', prev:'discPrev', next:'discNext', shuffle:'discShuffle'}, [
+  'Why do supermarkets throw away so much food? Is it really necessary?',
+  'Would you try freeganism for three days? Why / why not?',
+  'What was the hardest part for the narrator \u2014 the cold, the food, or the embarrassment?',
+  'What does "urban foraging" mean? Would you call it a lifestyle or a protest?',
+  'What can we do at home to waste less food?',
+  'Is it safe to eat food after the sell-by date? Who should decide?',
+  'Would you feel embarrassed if passers-by saw you looking in a bin? Why?'
+]);
+initDeck({card:'intCard', count:'intCount', prev:'intPrev', next:'intNext', shuffle:'intShuffle'}, [
+  'Why did you start living as a freegan?',
+  'What is the best thing you have ever found in a bin?',
+  'Isn\'t it dangerous? Have you ever been ill?',
+  'What do your friends and family think about your lifestyle?',
+  'What do you do if the food is past its sell-by date?',
+  'Do you ever buy anything? What can\'t you find in bins?',
+  'How often do you go "foraging", and how much do you find?',
+  'What would you say to someone who calls you a "bin scavenger"?'
+]);
+
+/* ================= Opinion line ================= */
+var OPINIONS = [
+  'Food past its sell-by date is still safe to eat.',
+  'Supermarkets should give unsold food to charity, not bin it.',
+  'Freeganism is a protest, not just a way of getting free food.',
+  'It is embarrassing to search for food in bins.',
+  'Everyone should try to waste less food at home.'
+];
+var votes = {};
+var opinionList = document.getElementById('opinionList');
+var opinionSummary = document.getElementById('opinionSummary');
+OPINIONS.forEach(function(text, i){
+  var div = document.createElement('div');
+  div.className = 'opp';
+  div.innerHTML = '<p class="otext">' + (i+1) + '. ' + text + '</p>' +
+    '<div class="oans">' +
+    '<button type="button" data-s="agree">\uD83D\uDC4D Agree</button>' +
+    '<button type="button" data-s="unsure">\uD83E\uDD14 Not sure</button>' +
+    '<button type="button" data-s="disagree">\uD83D\uDC4E Disagree</button>' +
+    '</div>';
+  div.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-s]');
+    if(!btn) return;
+    votes[i] = btn.dataset.s;
+    div.querySelectorAll('button').forEach(function(b){ b.className = ''; });
+    btn.className = 'picked-' + btn.dataset.s;
+    renderOpinionSummary();
+  });
+  opinionList.appendChild(div);
+});
+function renderOpinionSummary(){
+  var counts = {agree:0, unsure:0, disagree:0};
+  var lines = '';
+  OPINIONS.forEach(function(text, i){
+    if(votes[i]){
+      counts[votes[i]]++;
+      var icon = votes[i] === 'agree' ? '\uD83D\uDC4D' : (votes[i] === 'unsure' ? '\uD83E\uDD14' : '\uD83D\uDC4E');
+      lines += '<li>' + icon + ' ' + text + '</li>';
+    }
+  });
+  opinionSummary.innerHTML = '<b>Your votes:</b> \uD83D\uDC4D ' + counts.agree +
+    ' \u00B7 \uD83E\uDD14 ' + counts.unsure + ' \u00B7 \uD83D\uDC4E ' + counts.disagree +
+    (lines ? '<ul>' + lines + '</ul>' : '<span class="muted"> \u2014 no votes yet</span>');
+}
+
+/* ================= Writing ================= */
+var ta = document.getElementById('sumText');
+var wc = document.getElementById('wordCount');
+ta.addEventListener('input', function(){
+  var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+  wc.textContent = n + ' / 80 words';
+  wc.className = 'wc ' + (n >= 70 && n <= 110 ? 'good' : (n > 0 ? 'mid' : ''));
+});
+document.getElementById('exBtn').addEventListener('click', function(){
+  document.getElementById('exBox').classList.toggle('show');
+});
+document.getElementById('clearBtn').addEventListener('click', function(){
+  document.getElementById('sumHead').value = '';
+  ta.value = '';
+  wc.textContent = '0 / 80 words';
+  wc.className = 'wc';
+  document.getElementById('exBox').classList.remove('show');
+});
+
+/* ================= Food-waste audit ================= */
+var AUDIT_IDS = ['a1w','a1r','a2w','a2r','a3w','a3r'];
+function auditSave(){
+  var data = {};
+  AUDIT_IDS.forEach(function(id){ data[id] = document.getElementById(id).value; });
+  try { localStorage.setItem('freeganAudit', JSON.stringify(data)); } catch(e){}
+  var msg = document.getElementById('auditMsg');
+  msg.textContent = '\u2705 Saved!';
+  setTimeout(function(){ msg.textContent = ''; }, 2000);
+}
+function auditLoad(){
+  try {
+    var data = JSON.parse(localStorage.getItem('freeganAudit') || 'null');
+    if(data) AUDIT_IDS.forEach(function(id){ if(data[id]) document.getElementById(id).value = data[id]; });
+  } catch(e){}
+}
+function auditClear(){
+  AUDIT_IDS.forEach(function(id){ document.getElementById(id).value = ''; });
+  try { localStorage.removeItem('freeganAudit'); } catch(e){}
+  document.getElementById('auditMsg').textContent = '';
+}
+document.getElementById('auditSave').addEventListener('click', auditSave);
+document.getElementById('auditClear').addEventListener('click', auditClear);
+AUDIT_IDS.forEach(function(id){ document.getElementById(id).addEventListener('change', auditSave); });
+auditLoad();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6cd5a9499b4f3a6',t:'MTc5Nzc1NjE0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6cd5a9499b4f3a6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
